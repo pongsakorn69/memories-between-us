@@ -1,9 +1,11 @@
 import { QUESTIONS } from '../data/questionnaire';
 
 const LOCAL_WEBHOOK_STORAGE_KEY = 'between_us_webhook_url';
+const DEFAULT_WEBHOOK_URL =
+  'https://script.google.com/macros/s/AKfycbxNKpwXHp11F8nokZVc4373xIxJlH3OcpFwnK22xmSnzzeP8l0NUUAgUQn_P97CDJrJ/exec';
 
 /**
- * Resolve Google Apps Script Web App URL from environment variables or local Admin override.
+ * Resolve Google Apps Script Web App URL from environment variables, local Admin override, or default deployment URL.
  * Supports both VITE_GOOGLE_SHEETS_WEBHOOK_URL and GOOGLE_SHEETS_WEBHOOK_URL.
  */
 export function getConfiguredWebhookUrl() {
@@ -13,10 +15,12 @@ export function getConfiguredWebhookUrl() {
       '').trim();
   if (envUrl) return envUrl;
   try {
-    return (localStorage.getItem(LOCAL_WEBHOOK_STORAGE_KEY) || '').trim();
+    const localUrl = (localStorage.getItem(LOCAL_WEBHOOK_STORAGE_KEY) || '').trim();
+    if (localUrl) return localUrl;
   } catch {
-    return '';
+    // Ignore storage error
   }
+  return DEFAULT_WEBHOOK_URL;
 }
 
 export function isEnvWebhookConfigured() {
@@ -24,6 +28,7 @@ export function isEnvWebhookConfigured() {
     (
       import.meta.env.VITE_GOOGLE_SHEETS_WEBHOOK_URL ||
       import.meta.env.GOOGLE_SHEETS_WEBHOOK_URL ||
+      DEFAULT_WEBHOOK_URL ||
       ''
     ).trim()
   );
