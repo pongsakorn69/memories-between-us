@@ -73,7 +73,15 @@ export function formatAnswerValue(val) {
  */
 function reconstructAnswersFromCells(cells = {}) {
   const answers = {};
+  const rawQ2 = (cells.q2 || '').trim();
+  if (rawQ2.includes(' / ')) {
+    const [genderPart, agePart] = rawQ2.split(' / ').map((s) => s.trim());
+    if (genderPart) answers.q2 = { choice: genderPart };
+    if (agePart) answers.q2_age = { choice: agePart };
+  }
+
   for (const q of QUESTIONS) {
+    if ((q.id === 'q2' || q.id === 'q2_age') && answers[q.id]) continue;
     const raw = (cells[q.id] || '').trim();
     if (!raw) continue;
     if (q.type === 'text') {
@@ -175,6 +183,11 @@ export async function submitSurveyResponse({
       const key = `q${i}`;
       payload[key] = formatAnswerValue(answers?.[key]);
     }
+    const genderVal = formatAnswerValue(answers?.q2);
+    const ageVal = formatAnswerValue(answers?.q2_age);
+    payload.q2_gender = genderVal;
+    payload.q2_age = ageVal;
+    payload.q2 = [genderVal, ageVal].filter(Boolean).join(' / ');
 
     const data = await postToAppsScript(webhookUrl, payload);
     if (data.status === 'error') {

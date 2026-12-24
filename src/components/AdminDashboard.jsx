@@ -621,8 +621,9 @@ export function AdminDashboard({ onBackToSurvey }) {
                   <tr>
                     <th className="px-4 py-3 font-medium">รหัสผู้ตอบ</th>
                     <th className="px-4 py-3 font-medium">วันเวลาที่ส่ง</th>
-                    <th className="px-4 py-3 font-medium">ระยะเวลาเลิกกัน (ข้อ 4)</th>
-                    <th className="px-4 py-3 font-medium">อ่านแชทเก่า (ข้อ 10)</th>
+                    <th className="px-4 py-3 font-medium">เพศ / ช่วงอายุ</th>
+                    <th className="px-4 py-3 font-medium">ระยะเวลาเลิกกัน</th>
+                    <th className="px-4 py-3 font-medium">อ่านแชทเก่า</th>
                     <th className="px-4 py-3 font-medium">สถานะ</th>
                     <th className="px-4 py-3 font-medium text-right">จัดการ</th>
                   </tr>
@@ -630,7 +631,7 @@ export function AdminDashboard({ onBackToSurvey }) {
                 <tbody className="divide-y divide-[#DFD3C3]/70">
                   {filteredResponses.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="px-4 py-10 text-center text-[#8C7768]">
+                      <td colSpan={7} className="px-4 py-10 text-center text-[#8C7768]">
                         ไม่พบข้อมูลคำตอบ
                       </td>
                     </tr>
@@ -642,6 +643,11 @@ export function AdminDashboard({ onBackToSurvey }) {
                         </td>
                         <td className="px-4 py-3 text-[#6E5849]">
                           {new Date(r.submittedAt).toLocaleString('th-TH')}
+                        </td>
+                        <td className="px-4 py-3 text-[#6E5849]">
+                          {[formatAnswerValue(r.answers?.q2), formatAnswerValue(r.answers?.q2_age)]
+                            .filter(Boolean)
+                            .join(' • ') || '-'}
                         </td>
                         <td className="px-4 py-3 text-[#6E5849]">
                           {formatAnswerValue(r.answers?.q4) || '-'}

@@ -2,7 +2,7 @@ export const RESEARCH_META = {
   projectTitle: 'ระหว่างเรา',
   projectSubtitle: 'The Memories Between Us',
   researchTitle:
-    'การศึกษาปัจจัยที่เกี่ยวข้องกับการคิดถึงคนรักเก่าหลังสิ้นสุดความสัมพันธ์ของนักศึกษาวิทยาลัยเทคโนโลยีพระมหาไถ่ พัทยา',
+    'การศึกษาปัจจัยที่เกี่ยวข้องกับการคิดถึงคนรักเก่าหลังสิ้นสุดความสัมพันธ์',
   statement:
     'แบบสอบถามนี้จัดทำขึ้นเพื่อศึกษาปัจจัยและพฤติกรรมที่เกี่ยวข้องกับการคิดถึงคนรักเก่าหลังสิ้นสุดความสัมพันธ์ โดยมุ่งเน้นประสบการณ์และความรู้สึกของผู้ตอบแบบสอบถาม ข้อมูลจะนำไปใช้เพื่อการศึกษาและนำเสนอในภาพรวมเท่านั้น ไม่มีการเปิดเผยตัวตนของผู้ตอบ กรุณาตอบตามประสบการณ์จริงของตนเอง และสามารถข้ามคำถามที่ไม่สะดวกตอบได้',
   targetSampleSize: 30,
@@ -95,13 +95,27 @@ export const QUESTIONS = [
     partId: 'part1',
     type: 'single',
     required: true,
-    text: 'คุณเป็นนักศึกษาของวิทยาลัยเทคโนโลยีพระมหาไถ่ พัทยาหรือไม่?',
-    options: ['ใช่', 'ไม่ใช่'],
-    screeningFailIf: 'ไม่ใช่',
+    text: 'เพศของคุณ',
+    options: ['ชาย', 'หญิง', 'LGBTQ+ / เพศหลากหลาย', 'ไม่ต้องการระบุ'],
+  },
+  {
+    id: 'q2_age',
+    number: 3,
+    partId: 'part1',
+    type: 'single',
+    required: true,
+    text: 'ช่วงอายุของคุณ',
+    options: [
+      'ต่ำกว่า 18 ปี',
+      '18–22 ปี',
+      '23–27 ปี',
+      '28–35 ปี',
+      '36 ปีขึ้นไป',
+    ],
   },
   {
     id: 'q3',
-    number: 3,
+    number: 4,
     partId: 'part1',
     type: 'single',
     required: true,
@@ -113,7 +127,7 @@ export const QUESTIONS = [
   // ส่วนที่ 2 เรื่องราวที่ผ่านมา
   {
     id: 'q4',
-    number: 4,
+    number: 5,
     partId: 'part2',
     type: 'single',
     required: false,
@@ -128,7 +142,7 @@ export const QUESTIONS = [
   },
   {
     id: 'q5',
-    number: 5,
+    number: 6,
     partId: 'part2',
     type: 'single',
     required: false,
@@ -143,7 +157,7 @@ export const QUESTIONS = [
   },
   {
     id: 'q6',
-    number: 6,
+    number: 7,
     partId: 'part2',
     type: 'multiple',
     required: false,
@@ -165,7 +179,7 @@ export const QUESTIONS = [
   // ส่วนที่ 3 ความทรงจำที่ยังคงอยู่
   {
     id: 'q7',
-    number: 7,
+    number: 8,
     partId: 'part3',
     type: 'multiple',
     required: false,
@@ -186,7 +200,7 @@ export const QUESTIONS = [
   },
   {
     id: 'q8',
-    number: 8,
+    number: 9,
     partId: 'part3',
     type: 'single',
     required: false,
@@ -204,7 +218,7 @@ export const QUESTIONS = [
   },
   {
     id: 'q9',
-    number: 9,
+    number: 10,
     partId: 'part3',
     type: 'single_with_optional_text',
     required: false,
@@ -217,7 +231,7 @@ export const QUESTIONS = [
   // ส่วนที่ 4 บทสนทนาที่ไม่เคยลืม
   {
     id: 'q10',
-    number: 10,
+    number: 11,
     partId: 'part4',
     type: 'single',
     required: false,
@@ -227,7 +241,7 @@ export const QUESTIONS = [
   },
   {
     id: 'q11',
-    number: 11,
+    number: 12,
     partId: 'part4',
     type: 'single',
     required: false,
@@ -243,7 +257,7 @@ export const QUESTIONS = [
   },
   {
     id: 'q12',
-    number: 12,
+    number: 13,
     partId: 'part4',
     type: 'multiple',
     required: false,
@@ -263,7 +277,7 @@ export const QUESTIONS = [
   },
   {
     id: 'q13',
-    number: 13,
+    number: 14,
     partId: 'part4',
     type: 'single',
     required: false,
@@ -281,7 +295,7 @@ export const QUESTIONS = [
   },
   {
     id: 'q14',
-    number: 14,
+    number: 15,
     partId: 'part4',
     type: 'single',
     required: false,
@@ -302,7 +316,7 @@ export const QUESTIONS = [
   // ส่วนที่ 5 ความรู้สึกในวันนี้
   {
     id: 'q15',
-    number: 15,
+    number: 16,
     partId: 'part5',
     type: 'single',
     required: false,
@@ -316,7 +330,7 @@ export const QUESTIONS = [
   },
   {
     id: 'q16',
-    number: 16,
+    number: 17,
     partId: 'part5',
     type: 'single',
     required: false,
@@ -332,7 +346,7 @@ export const QUESTIONS = [
   },
   {
     id: 'q17',
-    number: 17,
+    number: 18,
     partId: 'part5',
     type: 'single',
     required: false,
@@ -348,7 +362,7 @@ export const QUESTIONS = [
   },
   {
     id: 'q18',
-    number: 18,
+    number: 19,
     partId: 'part5',
     type: 'single',
     required: false,
@@ -366,7 +380,7 @@ export const QUESTIONS = [
   // ส่วนที่ 6 เรื่องราวที่อยากฝากไว้
   {
     id: 'q19',
-    number: 19,
+    number: 20,
     partId: 'part6',
     type: 'text',
     required: false,
@@ -375,7 +389,7 @@ export const QUESTIONS = [
   },
   {
     id: 'q20',
-    number: 20,
+    number: 21,
     partId: 'part6',
     type: 'text',
     required: false,
@@ -384,7 +398,7 @@ export const QUESTIONS = [
   },
   {
     id: 'q21',
-    number: 21,
+    number: 22,
     partId: 'part6',
     type: 'text',
     required: false,
@@ -393,7 +407,7 @@ export const QUESTIONS = [
   },
   {
     id: 'q22',
-    number: 22,
+    number: 23,
     partId: 'part6',
     type: 'text',
     required: false,
@@ -402,7 +416,7 @@ export const QUESTIONS = [
   },
   {
     id: 'q23',
-    number: 23,
+    number: 24,
     partId: 'part6',
     type: 'text',
     required: false,
