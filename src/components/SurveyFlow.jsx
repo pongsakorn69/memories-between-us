@@ -323,7 +323,7 @@ export function SurveyFlow({ onOpenAdmin }) {
           }
           setIsExiting(false);
           setIsTransitioning(false);
-        }, 1400);
+        }, 2800);
       } else {
         if (playChime) {
           audioRef.current?.playSoftChime?.();
@@ -332,7 +332,7 @@ export function SurveyFlow({ onOpenAdmin }) {
           targetAction();
           setIsExiting(false);
           setIsTransitioning(false);
-        }, 280);
+        }, 520);
       }
     },
     [isTransitioning, isExiting, submitting]
@@ -997,7 +997,7 @@ export function SurveyFlow({ onOpenAdmin }) {
 
   return (
     <div
-      className="booklet-stage min-h-[100dvh] w-full flex items-center justify-center md:p-4 transition-colors duration-1000"
+      className="booklet-stage min-h-[100dvh] w-full flex items-center justify-center md:p-4 transition-colors duration-[2400ms]"
       style={{ backgroundColor: emotionalState.paperTheme.outerStage }}
     >
       {/* Mobile-first Vertical Paper Booklet with live mood-shifting surface */}
@@ -1018,7 +1018,7 @@ export function SurveyFlow({ onOpenAdmin }) {
 
         {/* Minimal Top Header: Progress Bar + Scene-Reactive Sound + Admin */}
         <header
-          className="relative z-20 px-5 pt-4 pb-2.5 transition-colors duration-1000"
+          className="relative z-20 px-5 pt-4 pb-2.5 transition-colors duration-[2400ms]"
           style={{
             background: `linear-gradient(to bottom, ${emotionalState.paperTheme.paperBg}F2, ${emotionalState.paperTheme.paperBg}B8, transparent)`,
           }}
@@ -1049,7 +1049,7 @@ export function SurveyFlow({ onOpenAdmin }) {
           <div className="space-y-1">
             <div className="w-full h-1 bg-[#DFD3C3]/80 rounded-full overflow-hidden">
               <div
-                className="h-full rounded-full transition-all duration-700 ease-out"
+                className="h-full rounded-full transition-all duration-1000 ease-out"
                 style={{
                   width: `${progressPercent}%`,
                   backgroundColor: emotionalState.paperTheme.accent,
@@ -1072,9 +1072,9 @@ export function SurveyFlow({ onOpenAdmin }) {
         {/* Paper Content Overlay with Sequential Fade-Out -> Transition Gate -> Reveal */}
         <div
           key={screeningBlockedBy ? 'screening-exit' : currentScene.key}
-          className={`relative z-10 px-6 pb-5 pt-2 flex-1 flex flex-col min-h-0 transition-all duration-300 ease-out ${
+          className={`relative z-10 px-6 pb-5 pt-2 flex-1 flex flex-col min-h-0 transition-all duration-700 ease-out ${
             isExiting
-              ? 'opacity-0 translate-y-1.5 pointer-events-none'
+              ? 'opacity-0 translate-y-2 pointer-events-none'
               : 'opacity-100 translate-y-0 pointer-events-auto'
           }`}
         >

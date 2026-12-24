@@ -31,7 +31,7 @@
 /* Tactile fine paper fiber grain + smooth mood color shift */
 .paper-surface {
   background-color: #FAF6F0;
-  transition: background-color 1400ms ease;
+  transition: background-color 2400ms ease;
 }
 
 .paper-surface::before {
@@ -100,30 +100,30 @@
 }
 
 .animate-tap-pulse {
-  animation: tapPulse 2.4s ease-in-out infinite;
+  animation: tapPulse 3.2s ease-in-out infinite;
 }
 
 .animate-ripple-ring {
-  animation: rippleRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation: rippleRing 3s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .animate-ripple-ring-delay {
-  animation: rippleRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) 1.1s infinite;
+  animation: rippleRing 3s cubic-bezier(0.22, 1, 0.36, 1) 1.5s infinite;
 }
 
 .animate-stagger-1 {
   opacity: 0;
-  animation: staggerIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.06s forwards;
+  animation: staggerIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
 }
 
 .animate-stagger-2 {
   opacity: 0;
-  animation: staggerIn 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+  animation: staggerIn 0.92s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
 }
 
 .animate-stagger-3 {
   opacity: 0;
-  animation: staggerIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.32s forwards;
+  animation: staggerIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.46s forwards;
 }
 
 .animate-fade-in {

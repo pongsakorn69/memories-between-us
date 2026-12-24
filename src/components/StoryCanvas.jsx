@@ -741,7 +741,7 @@ export function StoryCanvas({
         // Passing twilight trees & warm glowing lampposts
         for (const item of sceneryItems) {
           if (!reduced) {
-            item.x -= 0.78;
+            item.x -= 0.48;
             if (item.x < -50) item.x = winW + 45;
           }
           const tx = winX + item.x;
@@ -1469,21 +1469,21 @@ export function StoryCanvas({
       t += dt;
 
       const st = stateRef.current;
-      const sketchFrame = reduced ? 0 : Math.floor(t * 2.8);
+      const sketchFrame = reduced ? 0 : Math.floor(t * 2.2);
 
-      // Smoothly interpolate atmospheric palette colors
+      // Smoothly interpolate atmospheric palette colors (slow, dreamy mood wash)
       const targetPal = PAPER_MOOD_THEMES[st.mood] || PAPER_MOOD_THEMES.warm;
-      const colorRate = Math.min(1, dt * 2.4);
+      const colorRate = Math.min(1, dt * 1.1);
       st.topRgb = lerpRgb(st.topRgb, targetPal.topWash, colorRate);
       st.botRgb = lerpRgb(st.botRgb, targetPal.botWash, colorRate);
       st.inkRgb = lerpRgb(st.inkRgb, targetPal.frameInk, colorRate);
       st.moteRgb = lerpRgb(st.moteRgb, targetPal.moteInk, colorRate);
 
       if (st.crossfade < 1) {
-        st.crossfade = Math.min(1, st.crossfade + dt * 1.25);
+        st.crossfade = Math.min(1, st.crossfade + dt * 0.62); // ~1.6s gentle pose/scene crossfade
       }
-      st.artOpacity += (st.targetArtOpacity - st.artOpacity) * Math.min(1, dt * 4.5);
-      st.artLift += (st.targetArtLift - st.artLift) * Math.min(1, dt * 4.5);
+      st.artOpacity += (st.targetArtOpacity - st.artOpacity) * Math.min(1, dt * 2.0);
+      st.artLift += (st.targetArtLift - st.artLift) * Math.min(1, dt * 2.0);
 
       ctx.clearRect(0, 0, width, height);
 
@@ -1524,8 +1524,8 @@ export function StoryCanvas({
         ctx.lineWidth = 1.05;
         for (const r of raindrops) {
           if (!reduced) {
-            r.y += r.speed;
-            r.x -= r.speed * 0.24;
+            r.y += r.speed * 0.68;
+            r.x -= r.speed * 0.16;
             if (r.y > height + 20) {
               r.y = -20;
               r.x = Math.random() * (width + 60);
@@ -1559,7 +1559,7 @@ export function StoryCanvas({
       // 4. One-Shot Full-Card Chapter Transition (with midpoint swap & completion callbacks)
       if (st.activeTransition) {
         const tr = st.activeTransition;
-        const speed = reduced ? 3.0 : 1.08; // ~0.92s normal, ~0.33s reduced
+        const speed = reduced ? 1.8 : 0.56; // ~1.8s unhurried poetic sweep, ~0.55s reduced
         tr.progress = Math.min(1, tr.progress + dt * speed);
 
         if (!tr.midpointFired && tr.progress >= 0.48) {
